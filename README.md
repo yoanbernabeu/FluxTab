@@ -15,27 +15,10 @@ Extension Chrome qui remplace votre nouvel onglet par un flux d'actualités tech
 
 ## Installation (développement)
 
-1. Générer les icônes PNG (nécessite un outil de conversion SVG → PNG, ou utiliser les icônes placeholder)
-2. Ouvrir `chrome://extensions/` dans Chrome
-3. Activer le **Mode développeur** (en haut à droite)
-4. Cliquer sur **Charger l'extension non empaquetée**
-5. Sélectionner le dossier `FluxTab`
-
-## Génération des icônes
-
-Les icônes PNG doivent être générées à partir de `icons/icon.svg` :
-
-```bash
-# Avec rsvg-convert (librsvg)
-rsvg-convert -w 16 -h 16 icons/icon.svg > icons/icon16.png
-rsvg-convert -w 48 -h 48 icons/icon.svg > icons/icon48.png
-rsvg-convert -w 128 -h 128 icons/icon.svg > icons/icon128.png
-
-# Ou avec ImageMagick
-convert -background none -resize 16x16 icons/icon.svg icons/icon16.png
-convert -background none -resize 48x48 icons/icon.svg icons/icon48.png
-convert -background none -resize 128x128 icons/icon.svg icons/icon128.png
-```
+1. Ouvrir `chrome://extensions/` dans Chrome
+2. Activer le **Mode développeur** (en haut à droite)
+3. Cliquer sur **Charger l'extension non empaquetée**
+4. Sélectionner le dossier `FluxTab`
 
 ## Architecture
 
@@ -56,7 +39,8 @@ FluxTab/
 ## API
 
 L'extension consomme l'endpoint public :
-- `https://flux.yoandev.co/search-index.json` — tous les articles français
+- `https://flux.yoandev.co/search-index.json` — articles français
+- `https://flux.yoandev.co/world/search-index.json` — articles internationaux
 
 ## Licence
 
