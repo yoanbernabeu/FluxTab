@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluxTab — Veille tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a href="https://flux.yoandev.co" target="_blank" class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                <path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" />
+              </svg>
+            </div>
+            <span class="logo-text">FluxTab</span>
+          </a>
+          <span class="article-count" id="articleCount"></span>
+        </div>
+        <div class="header-right">
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Rechercher un article..." autocomplete="off" />
+            <kbd class="search-kbd">/</kbd>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filtres -->
+    <div class="filters">
+      <div class="filters-inner">
+        <div class="filter-group" id="categoryFilters">
+          <button class="filter-btn active" data-category="all">Tout</button>
+          <button class="filter-btn" data-category="Programmation">Programmation</button>
+          <button class="filter-btn" data-category="IA">IA</button>
+          <button class="filter-btn" data-category="DevOps">DevOps</button>
+          <button class="filter-btn" data-category="Cybersécurité">Cybersécurité</button>
+          <button class="filter-btn" data-category="Cloud">Cloud</button>
+          <button class="filter-btn" data-category="Web">Web</button>
+        </div>
+        <div class="filter-group" id="typeFilters">
+          <button class="filter-btn active" data-type="all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Tous
+          </button>
+          <button class="filter-btn" data-type="blog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            Articles
+          </button>
+          <button class="filter-btn" data-type="podcast">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            Podcasts
+          </button>
+          <button class="filter-btn" data-type="youtube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Vidéos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <main class="main">
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Chargement des articles...</p>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <p>Aucun article trouvé</p>
+      </div>
+      <div id="articlesGrid" class="articles-grid"></div>
+      <button id="loadMoreBtn" class="load-more hidden">Charger plus d'articles</button>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        Propulsé par
+        <a href="https://flux.yoandev.co" target="_blank">Flux</a>
+        — Veille technologique francophone
+      </p>
+    </footer>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>
